@@ -1,0 +1,1 @@
+{"vocab": 73728, "serial_class_cuda_literals_replaced": 5, "allowed_shipped": 8192, "allowed_serial": 16384, "shipped_minus_serial": 0, "serial_minus_shipped_is_upper_range": true, "positions": 4161, "slab_slots": 66456, "ship_eq_serial": 1040, "ship_diff_is_upper": 65416, "fix_eq_serial": 66456, "forced_positions": 65, "fix_neq": [], "pass": true}

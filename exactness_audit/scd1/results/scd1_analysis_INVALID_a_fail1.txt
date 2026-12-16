@@ -1,0 +1,15 @@
+custody: 0 records rejected; 126 unique images
+[code] images ok 78 per shard {'a': 30, 'b': 48}; counts {'calls_mismatch': 0, 'record_errors': 0, 'hand_bad': 0, 'onehot_bad': 0, 'norm_bad': 0, 'carried': 49154, 'A': 30834, 'nan': 0, 'qd_zero': 0, 'ctrl_missing': 0, 'image_short': 0}
+[code] control T* +0.000324 (SE 0.001090, t +0.30); validity -> FAIL
+[code] pooled carried T +0.006680 nats/round (SE 0.003729, t +1.79, df 77, p 0.0772); 99.9% CI [-0.006079, +0.019440]
+[code] report: T, coupled-accepted carries (not null-zero): -0.014195 (SE 0.005356, t -2.65, 30834 rounds)
+[code] report: T, residual/target carries (not null-zero): +0.041814 (SE 0.004869, t +8.59, 18320 rounds)
+[code] report: realised f(y) - E_p f over carried rounds +0.001181 (SE 0.006304, t +0.19); mean committed per round 3.737
+[fix] images ok 48 per shard {'f': 48}; counts {'calls_mismatch': 0, 'record_errors': 0, 'hand_bad': 0, 'onehot_bad': 0, 'norm_bad': 0, 'carried': 28907, 'A': 0, 'nan': 0, 'qd_zero': 0, 'ctrl_missing': 0, 'image_short': 0}
+[fix] control T* -0.002455 (SE 0.001698, t -1.45); validity -> ok
+[fix] pooled carried T +0.005744 nats/round (SE 0.005476, t +1.05, df 47, p 0.3); 99.9% CI [-0.013475, +0.024963]
+[fix] report: T, residual/target carries (not null-zero): +0.005744 (SE 0.005476, t +1.05, 28907 rounds)
+[fix] report: realised f(y) - E_p f over carried rounds +0.014016 (SE 0.010213, t +1.37); mean committed per round 3.927
+
+PRIMARY VERDICT: INVALID (code arm validity failed)
+SECONDARY (attribution): not evaluated (requires a valid primary PASS)

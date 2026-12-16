@@ -1,0 +1,583 @@
+{
+"source": "google-research/parti@5a657978134374ce28973948331b319adef164bd PartiPrompts.tsv",
+"source_sha256": "fab29e41bb512a169b56acab4cf2a41dcb675e285df2efcde6640c7dd3c440eb",
+"rule": "random.Random(20261118).sample(range(1632), 96); first 48 = main set, last 48 = the one allowed extension",
+"items": [
+{
+"i": 0,
+"row": 1343,
+"prompt": "Downtown NYC at sunrise. detailed ink wash.",
+"category": "World Knowledge"
+},
+{
+"i": 1,
+"row": 417,
+"prompt": "A map of the United States with a pin on San Francisco",
+"category": "World Knowledge"
+},
+{
+"i": 2,
+"row": 702,
+"prompt": "A tornado made of tigers crashing into a skyscraper. painting in the style of watercolor.",
+"category": "Arts"
+},
+{
+"i": 3,
+"row": 152,
+"prompt": "a TV",
+"category": "Artifacts"
+},
+{
+"i": 4,
+"row": 93,
+"prompt": "a tiger",
+"category": "Animals"
+},
+{
+"i": 5,
+"row": 1541,
+"prompt": "the saying \"BE EXCELLENT TO EACH OTHER\" on a rough wall with a graffiti image of a green alien wearing a tuxedo.",
+"category": "Outdoor Scenes"
+},
+{
+"i": 6,
+"row": 37,
+"prompt": "an F1",
+"category": "Vehicles"
+},
+{
+"i": 7,
+"row": 461,
+"prompt": "a large white yacht tossed about in a stormy sea",
+"category": "Vehicles"
+},
+{
+"i": 8,
+"row": 780,
+"prompt": "a small kitchen with a white goat in it",
+"category": "Indoor Scenes"
+},
+{
+"i": 9,
+"row": 647,
+"prompt": "the Millennium Wheel in a snow storm",
+"category": "World Knowledge"
+},
+{
+"i": 10,
+"row": 1013,
+"prompt": "ten red apples",
+"category": "Produce & Plants"
+},
+{
+"i": 11,
+"row": 1440,
+"prompt": "a painting of the skyline of New York City",
+"category": "World Knowledge"
+},
+{
+"i": 12,
+"row": 867,
+"prompt": "A robot gives a wombat an orange and a lemur a banana.",
+"category": "Animals"
+},
+{
+"i": 13,
+"row": 1437,
+"prompt": "a photograph of a bust of homer",
+"category": "People"
+},
+{
+"i": 14,
+"row": 338,
+"prompt": "a Saint Bernard standing up with its paws in the air. A young girl is seated on the dog's shoulders.",
+"category": "People"
+},
+{
+"i": 15,
+"row": 445,
+"prompt": "a collection of glasses is sitting on a table",
+"category": "Artifacts"
+},
+{
+"i": 16,
+"row": 1386,
+"prompt": "A photo of an Athenian vase with a painting of pangolins playing basketball in the style of Egyptian hieroglyphics",
+"category": "World Knowledge"
+},
+{
+"i": 17,
+"row": 7,
+"prompt": "metal",
+"category": "Abstract"
+},
+{
+"i": 18,
+"row": 469,
+"prompt": "an owl standing on a telephone wire",
+"category": "Animals"
+},
+{
+"i": 19,
+"row": 1113,
+"prompt": "A bowl of Chicken Pho",
+"category": "Food & Beverage"
+},
+{
+"i": 20,
+"row": 109,
+"prompt": "a giraffe",
+"category": "Animals"
+},
+{
+"i": 21,
+"row": 757,
+"prompt": "a giraffe imitating a turtle",
+"category": "Animals"
+},
+{
+"i": 22,
+"row": 12,
+"prompt": "earth",
+"category": "Abstract"
+},
+{
+"i": 23,
+"row": 426,
+"prompt": "black bearded dog with an injured leg wearing a cone",
+"category": "Animals"
+},
+{
+"i": 24,
+"row": 564,
+"prompt": "a beach with a cruise ship passing by",
+"category": "Outdoor Scenes"
+},
+{
+"i": 25,
+"row": 728,
+"prompt": "A city in 4-dimensional space-time",
+"category": "Abstract"
+},
+{
+"i": 26,
+"row": 1522,
+"prompt": "the silhouette of the Milllenium Wheel at dusk",
+"category": "World Knowledge"
+},
+{
+"i": 27,
+"row": 197,
+"prompt": "a volcano",
+"category": "Outdoor Scenes"
+},
+{
+"i": 28,
+"row": 1167,
+"prompt": "a black towel",
+"category": "Artifacts"
+},
+{
+"i": 29,
+"row": 1061,
+"prompt": "two red balls on a table",
+"category": "Artifacts"
+},
+{
+"i": 30,
+"row": 799,
+"prompt": "a tiger wearing a tuxedo",
+"category": "Animals"
+},
+{
+"i": 31,
+"row": 295,
+"prompt": "A raccoon wearing formal clothes, wearing a tophat and holding a cane. The raccoon is holding a garbage bag. Oil painting in the style of Rembrandt.",
+"category": "Arts"
+},
+{
+"i": 32,
+"row": 439,
+"prompt": "a teddy bear on a skateboard in times square",
+"category": "World Knowledge"
+},
+{
+"i": 33,
+"row": 1194,
+"prompt": "a pig in a field",
+"category": "Animals"
+},
+{
+"i": 34,
+"row": 474,
+"prompt": "a whale breaching near a mountain",
+"category": "Animals"
+},
+{
+"i": 35,
+"row": 219,
+"prompt": "an airplane",
+"category": "Vehicles"
+},
+{
+"i": 36,
+"row": 1011,
+"prompt": "a brown trash bin to the left of a blue recycling bin",
+"category": "Artifacts"
+},
+{
+"i": 37,
+"row": 874,
+"prompt": "supercalifragilisticexpialidocious",
+"category": "Abstract"
+},
+{
+"i": 38,
+"row": 442,
+"prompt": "A bowl of Pho served with bean sprouts on top",
+"category": "Food & Beverage"
+},
+{
+"i": 39,
+"row": 104,
+"prompt": "a flag",
+"category": "Artifacts"
+},
+{
+"i": 40,
+"row": 952,
+"prompt": "view of a clock tower from above",
+"category": "Artifacts"
+},
+{
+"i": 41,
+"row": 369,
+"prompt": "a pineapple with one beer to its left and two beers on its right",
+"category": "Food & Beverage"
+},
+{
+"i": 42,
+"row": 1147,
+"prompt": "a photo of a phone from the 20s",
+"category": "Artifacts"
+},
+{
+"i": 43,
+"row": 523,
+"prompt": "a black baseball hat with a flame decal on it",
+"category": "Artifacts"
+},
+{
+"i": 44,
+"row": 1272,
+"prompt": "a monarch butterfly",
+"category": "Animals"
+},
+{
+"i": 45,
+"row": 313,
+"prompt": "A donkey is playing tug-of-war against an octopus. The donkey holds the rope in its mouth. A cat is jumping over the rope.",
+"category": "Animals"
+},
+{
+"i": 46,
+"row": 822,
+"prompt": "a full pitcher of beer with an elephant's trunk in it",
+"category": "Food & Beverage"
+},
+{
+"i": 47,
+"row": 769,
+"prompt": "a chimpanzee sitting on a wooden bench",
+"category": "Animals"
+},
+{
+"i": 48,
+"row": 1585,
+"prompt": "a bowl with a dinosaur on it",
+"category": "Artifacts"
+},
+{
+"i": 49,
+"row": 1473,
+"prompt": "an abstract painting of three squares in blue, yellow and red",
+"category": "Arts"
+},
+{
+"i": 50,
+"row": 732,
+"prompt": "a yellow dump truck filled with soccer balls driving in a coral reef. a blue whale looms in the background.",
+"category": "Vehicles"
+},
+{
+"i": 51,
+"row": 117,
+"prompt": "a fish",
+"category": "Animals"
+},
+{
+"i": 52,
+"row": 129,
+"prompt": "a pumpkin",
+"category": "Produce & Plants"
+},
+{
+"i": 53,
+"row": 1474,
+"prompt": "a painting of a cute owl on a box",
+"category": "Arts"
+},
+{
+"i": 54,
+"row": 605,
+"prompt": "a shoe with a sock draped over it",
+"category": "Artifacts"
+},
+{
+"i": 55,
+"row": 700,
+"prompt": "A tornado made of tigers crashing into a skyscraper. painting in the style of Hokusai.",
+"category": "Arts"
+},
+{
+"i": 56,
+"row": 1221,
+"prompt": "a yield sign",
+"category": "Artifacts"
+},
+{
+"i": 57,
+"row": 1391,
+"prompt": "A photo of an Athenian vase with a painting of toucans playing tennis in the style of Egyptian hieroglyphics",
+"category": "World Knowledge"
+},
+{
+"i": 58,
+"row": 1222,
+"prompt": "a mountain with a cloud hanging over it",
+"category": "Outdoor Scenes"
+},
+{
+"i": 59,
+"row": 771,
+"prompt": "an orange wearing a cowboy hat",
+"category": "Produce & Plants"
+},
+{
+"i": 60,
+"row": 1319,
+"prompt": "a sad man with green hair",
+"category": "People"
+},
+{
+"i": 61,
+"row": 1360,
+"prompt": "A photo of a palm tree made of water. ",
+"category": "Produce & Plants"
+},
+{
+"i": 62,
+"row": 319,
+"prompt": "An oil painting of two rabbits in the style of American Gothic, wearing the same clothes as in the original.",
+"category": "Arts"
+},
+{
+"i": 63,
+"row": 815,
+"prompt": "a half moon in the day sky",
+"category": "Outdoor Scenes"
+},
+{
+"i": 64,
+"row": 1529,
+"prompt": "a comic about a girl going to a farm",
+"category": "People"
+},
+{
+"i": 65,
+"row": 552,
+"prompt": "a dolphin jumping over a rowboat",
+"category": "Animals"
+},
+{
+"i": 66,
+"row": 1435,
+"prompt": "a painting of a phone from the 20s",
+"category": "Artifacts"
+},
+{
+"i": 67,
+"row": 689,
+"prompt": "a woman singing into a microphone",
+"category": "People"
+},
+{
+"i": 68,
+"row": 1283,
+"prompt": "the Kremlin at night",
+"category": "World Knowledge"
+},
+{
+"i": 69,
+"row": 1575,
+"prompt": "a cartoon of a dog saying \"I see what you did there\"",
+"category": "Animals"
+},
+{
+"i": 70,
+"row": 226,
+"prompt": "a kachina doll",
+"category": "World Knowledge"
+},
+{
+"i": 71,
+"row": 1507,
+"prompt": "a watercolor painting of a snowy owl standing in a grassy field",
+"category": "Arts"
+},
+{
+"i": 72,
+"row": 402,
+"prompt": "A helicopter flies over Yosemite.",
+"category": "World Knowledge"
+},
+{
+"i": 73,
+"row": 1155,
+"prompt": "a red sports car on the road",
+"category": "Vehicles"
+},
+{
+"i": 74,
+"row": 565,
+"prompt": "a group of penguins in a snowstorm",
+"category": "Animals"
+},
+{
+"i": 75,
+"row": 888,
+"prompt": "The dog chased the cat, which ran up a tree. It waited at the top.",
+"category": "Animals"
+},
+{
+"i": 76,
+"row": 965,
+"prompt": "an image of the moons of the planet Jupiter",
+"category": "Outdoor Scenes"
+},
+{
+"i": 77,
+"row": 302,
+"prompt": "A smiling sloth wearing a leather jacket, a cowboy hat, a kilt and a bowtie. The sloth is holding a quarterstaff and a big book. The sloth stands a few feet in front of a shiny VW van. The van has a cityscape painted on it and parked on grass.",
+"category": "World Knowledge"
+},
+{
+"i": 78,
+"row": 1148,
+"prompt": "a photo of the food of china",
+"category": "Food & Beverage"
+},
+{
+"i": 79,
+"row": 309,
+"prompt": "a portrait of a statue of the Egyptian god Anubis wearing aviator goggles, white t-shirt and leather jacket, flying over the city of Mars. ",
+"category": "World Knowledge"
+},
+{
+"i": 80,
+"row": 134,
+"prompt": "a coffee mug",
+"category": "Artifacts"
+},
+{
+"i": 81,
+"row": 1514,
+"prompt": "an abstract drawing of the Great Wall",
+"category": "World Knowledge"
+},
+{
+"i": 82,
+"row": 1247,
+"prompt": "a robot cooking in the kitchen",
+"category": "Indoor Scenes"
+},
+{
+"i": 83,
+"row": 494,
+"prompt": "a sunken ship at the bottom of the ocean",
+"category": "Vehicles"
+},
+{
+"i": 84,
+"row": 774,
+"prompt": "a subway train in an empty station",
+"category": "Vehicles"
+},
+{
+"i": 85,
+"row": 955,
+"prompt": "an aerial photo of a baseball stadium",
+"category": "Outdoor Scenes"
+},
+{
+"i": 86,
+"row": 847,
+"prompt": "a concert without any fans",
+"category": "People"
+},
+{
+"i": 87,
+"row": 1095,
+"prompt": "a family of four posing at Mount Rushmore",
+"category": "People"
+},
+{
+"i": 88,
+"row": 58,
+"prompt": "The Oriental Pearl",
+"category": "World Knowledge"
+},
+{
+"i": 89,
+"row": 569,
+"prompt": "a full moon rising above a mountain at night",
+"category": "Outdoor Scenes"
+},
+{
+"i": 90,
+"row": 807,
+"prompt": "a pirate ship landing on the moon",
+"category": "Vehicles"
+},
+{
+"i": 91,
+"row": 190,
+"prompt": "red balls",
+"category": "Artifacts"
+},
+{
+"i": 92,
+"row": 1047,
+"prompt": "bottles",
+"category": "Artifacts"
+},
+{
+"i": 93,
+"row": 387,
+"prompt": "A teddy bear wearing a motorcycle helmet and cape is car surfing on a taxi cab in New York City",
+"category": "World Knowledge"
+},
+{
+"i": 94,
+"row": 116,
+"prompt": "a house",
+"category": "Outdoor Scenes"
+},
+{
+"i": 95,
+"row": 706,
+"prompt": "A television made of water that displays an image of a cityscape at night.",
+"category": "Artifacts"
+}
+]
+}

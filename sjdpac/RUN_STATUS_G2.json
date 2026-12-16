@@ -1,0 +1,10 @@
+{
+ "status": "DONE",
+ "run": "SJD-PAC G2",
+ "looks": {
+  "1": "DONE (rerun after amendment 1; valid; CONTINUE)",
+  "1_first_attempt": "INVALID (V1a NaN equality)",
+  "2": "DONE"
+ },
+ "note": "final verdict INCONCLUSIVE at look 2 (96 images): T_rest -0.0033 (95% CI -0.0066..-0.00004, p 0.048), bands p 0.38; all validity ok. Results: results/g2_look2_analysis.txt, COLAB_RUNS.md"
+}

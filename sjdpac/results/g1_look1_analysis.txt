@@ -1,0 +1,19 @@
+images: 48 read, 48 ok (look 1: expected 48)
+rounds: 23957; image-root rounds: 23306; clean-root (fresh sibling 0) rounds: 8800
+NaN images: 0; off-support siblings: 2595; rounds with duplicate siblings: 401; dtypes: ["['torch.float32', 'torch.float32']"]
+committed-length check (sum of acc_len+1 minus generated tokens, per image): min 0, max 0
+V1 commit calibration z (residual, s0, s1, s2) [0.1, -0.67, 1.93, -0.95]; node calibration z [-0.25, 0.67, -1.0];
+   score-weighted t +0.33; paired common-coin D minus S, t -0.19 -> ok
+V2 rounds >= 20000 and no NaN -> ok
+V3 step compression 4.739 in [4.0, 5.3] -> ok
+
+CO-PRIMARY 1  mean S per round = +0.006289 nats (SE 0.001051, t = +5.98, df 47, p = 2.84e-07); 95% CI [+0.004175, +0.008403]
+              = +3.139 nats per image
+CO-PRIMARY 2  signed mass shift per round, rank bands mode / 2-10 / 11-100: [0.000304, 0.00075, 0.000422]; T2 = 29.70, p = 5.73e-05
+report: image-root rounds: +0.006465 (SE 0.001079, t +5.99)
+report: clean-root rounds: +0.008768 (SE 0.001820, t +4.82)
+report: mean per-tree TV(code, gated) = 0.01502 (upper bound on per-round bias); rounds with any difference 0.137
+report: expected accepted per round, code 3.7687 vs gated 3.7535 (+0.40%); realised 3.7394
+report: per-shard mean S {'a': np.float64(0.007684), 'b': np.float64(0.004936)}
+
+VERDICT: PASS (co-primary 1 and co-primary 2)

@@ -1,0 +1,35 @@
+This repository quotes lines from SJD-PAC (https://github.com/KangJialiang/SJD-PAC, commit
+4fbc099f7f765b6b363a767da317c0fb8ad4a980), licensed under the Apache License, Version 2.0 (LICENSE-APACHE):
+
+- sjdpac/g2_run.py, sjdpac/g3_run.py and sjdpac/g4_run.py: shadow() runs the sampler's preprocessing lines
+  (scheduler/sjd_pac_iteration_lumina_mgpt.py L148-163) on clones of its inputs, and replay() re-runs its
+  acceptance-coin lines (L167-185) on a restored random generator. Both were adapted by Hanyu Yang in 2026 to
+  return the intermediate tensors instead of acting on them. Each file says so in lines 2-3.
+
+It also contains sjdpac/prompts_g1.json, 96 prompts selected from PartiPrompts
+(https://github.com/google-research/parti, PartiPrompts.tsv), licensed under the Apache License, Version 2.0.
+
+These parts are offered under the Apache License, Version 2.0.
+
+exactness_audit/pure1/pure1_run.py and exactness_audit/pure2/pure2_run.py adapt the signature and about ten lines of
+sampling_logits2tokens from PURE (https://github.com/nonwhy/PURE, commit 2c6ae901,
+pure/utils/jacobi_iteration_pure.py), used under the MIT License:
+
+  Copyright (c) 2025 Hongyang Wei
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+  to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+  the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+  THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+
+No other third-party code is included:
+fetch_upstream.sh downloads the sampler files the harnesses run, at pinned commits, and checks their hashes.

@@ -1,0 +1,35 @@
+images: 192 read, 192 unique, 192 ok (expected 192)
+rounds (primary, first rounds excluded): 98339; dtypes ["['torch.float32', 'torch.float32']"]; counts {'replay_bad': np.int64(0), 'frame_checked': 4800, 'frame_ok': np.int64(4800), 'handoff_n': 98339, 'handoff_ok': np.int64(98339), 'ctrl_skipped': 2278, 'ctrl2_skipped': 2278, 'nan': 0, 'dup': 1634, 'dup_rec': 1634, 'small_rmass': np.int64(0), 'norm_bad': np.int64(0), 'mech_n': 98335, 'mech_both': np.int64(96057), 'calls_mismatch': 0, 'record_errors': 0, 'a0_one': np.int64(26890), 'v1e_untestable': np.int64(0), 'exact_null': 3618}
+V1a replay exact in every round, frame check 4800/4800 -> ok
+V1b commit calibration z (residual, s0, s1, s2) [0.98, -0.84, -0.52, 0.68] -> ok
+V1c f/band calibration cluster t {'code_f': -0.39, 'gated_f': -0.2, 'code_b0': 0.04, 'code_b1': -0.15, 'code_b2': -0.75, 'gated_b0': 0.03, 'gated_b1': -0.02, 'gated_b2': -0.65} -> ok
+V1d in-situ control: mean T* -0.001773 (SE 0.001048, t -1.69); T*_rest +0.000050 (SE 0.000486, t +0.10); bands T2 7.81, p 0.0552 -> ok
+V1e per-stratum control (s_0 kept): T*_rest recycled +0.000244 (t +0.48), residual root -0.000562 (t -0.70); D* +0.000806 (SE 0.000958, t +0.84); Hotelling T2 0.71, p 0.704; E* +0.000426 (t +1.26) -> ok
+V2 rounds >= 80000, no NaN contrast, >= 90% of 192 images ok and >= 43 per shard {'a': 48, 'b': 48, 'c': 48, 'd': 48}, both strata in every image (True), sum p and sum q within 1e-5, records = sampler calls, no record errors, handoff exact, no untestable V1e round with a_0 < 1 (0) -> ok
+V3 step compression 4.608 in [4.0, 5.3] -> ok
+
+CO-PRIMARY A  D = T_rest(recycled) - T_rest(residual root) = -0.019217 nats/round (SE 0.002376, t = -8.09, df 191, p = 6.88e-14); 99.9% CI [-0.027158, -0.011275]
+         stratum means: recycled -0.009298 (61212 rounds), residual root +0.009918 (37123 rounds); G2-derived prediction: recycled < 0 < residual root
+CO-PRIMARY B  2-df Hotelling on the two stratum means of T_rest: T2 = 69.37, p = 1.65e-13
+SECONDARY C (prespecified, not in the gate): acceptance excess E of siblings 1-2, pooled = -0.043235 per round (SE 0.000898, t -48.14, p 9.43e-109); prediction E < 0 in both strata
+          E, recycled: -0.020457 (SE 0.001056, t -19.37)
+          E, residual_root: -0.080782 (SE 0.001582, t -51.08)
+report: exact-null sub-stratum (3618 rounds; negative control, expected null): T -0.009603 (t -0.60), s0 -0.009763 (t -0.67), rest +0.000160 (t +0.02), E +0.009637 (t +2.13)
+report: T_rest, recycled: -0.009298 (SE 0.001555, t -5.98, p 1.08e-08, 192 images)
+report: T_s0, recycled (not a null-zero stratum): -0.014004 (SE 0.003523, t -3.98)
+report: T_rest, residual_root: +0.009918 (SE 0.002035, t +4.87, p 2.3e-06, 192 images)
+report: T_s0, residual_root (not a null-zero stratum): +0.026690 (SE 0.003678, t +7.26)
+report: pooled T_rest (G2's co-primary 1): -0.002038 (SE 0.001321, t -1.54, p 0.124)
+report: pooled T_rest bands [9.8e-05, 0.000823, -0.000803]; T2 7.46, p 0.0639
+report: T (full), first rounds (192, 192 images; not null-zero): -0.000001 (SE 0.000001, t -1.00)
+report: T (full), recycled rounds (61212, 192 images; not null-zero): -0.023303 (SE 0.003795, t -6.14)
+report: T (full), residual_root rounds (37123, 192 images; not null-zero): +0.036608 (SE 0.004309, t +8.50)
+report: T (full), pad rounds (4, 4 images; not null-zero): +0.351764 (SE 0.122397, t +2.87)
+report: T (full), image_root rounds (95794, 192 images; not null-zero): -0.000688 (SE 0.002971, t -0.23)
+report: U = code rule vs target (the released sampler): +0.005614 (SE 0.002923, t +1.92, p 0.0563)
+report: S = code vs gated (G1 replication): +0.006285 (SE 0.000398, t +15.80, p 1.62e-36)
+report: T_s0 (sibling-0 part): +0.001367 (SE 0.002594, t +0.53, p 0.599)
+report: D per image = -9.842 nats if every round carried it (scale only)
+report: mechanism 96057/98335; handoff ok 98339/98339; control skipped 2278, V1e skipped 2278; a_0 = 1 rounds 26890; duplicate-sibling rounds 1634 (1634 recycled)
+
+VERDICT: PASS (A: D and B: Hotelling; state-conditional: the code's siblings 1-2 are not the recorded proposal given the root state)

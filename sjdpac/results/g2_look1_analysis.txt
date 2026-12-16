@@ -1,0 +1,24 @@
+images: 48 read, 48 ok (look 1: expected 48)
+rounds (primary, first rounds excluded): 24622; dtypes ["['torch.float32', 'torch.float32']"]; counts {'replay_bad': np.int64(0), 'frame_checked': 1200, 'frame_ok': np.int64(1200), 'handoff_n': 24622, 'handoff_ok': np.int64(24622), 'ctrl_skipped': 561, 'nan': 0, 'dup': 345, 'small_rmass': np.int64(0), 'norm_bad': np.int64(0), 'mech_n': 24621, 'mech_both': np.int64(24060), 'calls_mismatch': 0, 'record_errors': 0}
+V1a replay exact in every round, frame check 1200/1200 -> ok
+V1b commit calibration z (residual, s0, s1, s2) [0.26, 0.25, -1.22, 0.32] -> ok
+V1c f/band calibration cluster t {'code_f': 0.14, 'gated_f': 0.31, 'code_b0': 1.21, 'code_b1': -0.44, 'code_b2': 0.41, 'gated_b0': 1.29, 'gated_b1': -0.32, 'gated_b2': 0.51} -> ok
+V1d in-situ control: mean T* +0.002851 (SE 0.002630, t +1.08); T*_rest +0.000895 (SE 0.001078, t +0.83); bands T2 5.87, p 0.148 -> ok
+V2 rounds >= 20000, no NaN contrast, >= 90% images ok, sum p and sum q within 1e-5, records = sampler calls, no record errors -> ok
+V3 step compression 4.598 in [4.0, 5.3] -> ok
+
+CO-PRIMARY 1  mean T_rest per round = +0.000062 nats (SE 0.002156, t = +0.03, df 47, p = 0.977); 95% CI [-0.004276, +0.004400]; = +0.032 nats per image
+CO-PRIMARY 2  T_rest in rank bands mode / 2-10 / 11-100: [0.000503, 0.000202, -0.000267]; T2 = 1.72, p = 0.652
+report: T (full), first rounds (48, 48 images): +0.000000 (SE 0.000000, t +3.16)
+report: T (full), recycled rounds (15472, 48 images): -0.026008 (SE 0.008100, t -3.21)
+report: T (full), residual_root rounds (9149, 48 images): +0.057744 (SE 0.008751, t +6.60)
+report: T (full), image_root rounds (23997, 48 images): +0.005265 (SE 0.005576, t +0.94)
+report: U = code rule vs target (the released sampler): +0.010799 (SE 0.005323, t +2.03, p 0.0482)
+report: S = code vs gated (G1 replication): +0.005667 (SE 0.000763, t +7.43, p 1.83e-09)
+report: T_s0 (sibling-0 part): +0.005070 (SE 0.005050, t +1.00, p 0.321)
+report: T (full) = T_s0 + T_rest: +0.005132 (SE 0.005434, t +0.94, p 0.35)
+report: mechanism, rounds with both s_1, s_2 where the previous residual row is positive: 24060/24621
+report: mean T_rest by half {'first half of the look': np.float64(7.7e-05), 'second half': np.float64(4.7e-05)}
+report: handoff ok 24622/24622; control skipped 561; duplicate-sibling rounds 345; rounds with residual mass < 1e-12 and P(reject all) > 1e-6: 0
+
+VERDICT: CONTINUE to look 2 (no PASS at look 1; KILL is decided only at the final look)

@@ -1,0 +1,9 @@
+{
+ "status": "DONE",
+ "run": "SJD-PAC G1",
+ "shards": {
+  "a": "DONE",
+  "b": "DONE"
+ },
+ "note": "look 1 PASS (both co-primaries); extension c/d not run (not needed). Results: results/g1_look1_analysis.txt, COLAB_RUNS.md"
+}

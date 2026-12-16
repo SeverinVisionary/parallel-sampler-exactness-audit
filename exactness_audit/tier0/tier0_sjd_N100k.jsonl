@@ -1,0 +1,4 @@
+{"arm": "t1", "N": 100000, "seed": 0, "L": 4, "rounds": 335618, "cells": 81, "chi2": 59.7, "df": 80, "p": 0.9564693453324165, "tv_hat": 0.00682, "off_support": 0, "bad_structure": 0}
+{"arm": "t1", "N": 100000, "seed": 1, "L": 4, "rounds": 327930, "cells": 81, "chi2": 82.4, "df": 80, "p": 0.40591655544508565, "tv_hat": 0.00966, "off_support": 0, "bad_structure": 0}
+{"arm": "t07", "N": 100000, "seed": 0, "L": 4, "rounds": 349804, "cells": 81, "chi2": 3219.0, "df": 80, "p": 0.0, "tv_hat": 0.06978, "off_support": 0, "bad_structure": 0}
+{"arm": "t07", "N": 100000, "seed": 1, "L": 4, "rounds": 332113, "cells": 81, "chi2": 2293.5, "df": 80, "p": 0.0, "tv_hat": 0.0588, "off_support": 0, "bad_structure": 0}

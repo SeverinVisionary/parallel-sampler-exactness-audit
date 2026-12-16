@@ -1,0 +1,31 @@
+custody: 0 records rejected (index, row or seed not in the design): []
+images: 144 read, 144 unique, 144 ok (expected 144)
+rounds (primary, first rounds excluded): 71287; dtypes ["['torch.float32', 'torch.float32']"]; counts {'replay_bad': np.int64(0), 'frame_checked': 3600, 'frame_ok': np.int64(3600), 'handoff_n': 71287, 'handoff_ok': np.int64(71287), 'ctrl_skipped': 1580, 'ctrl2_skipped': 1580, 'nan': 0, 'dup': 0, 'dup_rec': 0, 'small_rmass': np.int64(0), 'norm_bad': np.int64(0), 'mech_n': 71287, 'mech_both': np.int64(32061), 'calls_mismatch': 0, 'record_errors': 0, 'a0_one': np.int64(19560), 'v1e_untestable': np.int64(0), 'exact_null': 3226, 'fix_cols': 3373168, 'fix_left': 72151, 'fix_bad': 0, 'fix_off': np.int64(0), 'col1_left': np.int64(1580), 'col1_redrawn': np.int64(69851)}
+V1a replay exact in every round, frame check 3600/3600 -> ok
+V1b commit calibration z (residual, s0, s1, s2) [0.41, -1.01, -0.07, 1.74] -> ok
+V1c f/band calibration cluster t {'code_f': 0.54, 'gated_f': 0.48, 'code_b0': 1.89, 'code_b1': -1.12, 'code_b2': -0.03, 'gated_b0': 1.63, 'gated_b1': -1.02, 'gated_b2': 0.02} -> ok
+V1d in-situ control: mean T* -0.001953 (SE 0.001256, t -1.56); T*_rest -0.000476 (SE 0.000573, t -0.83); bands T2 2.53, p 0.479 -> ok
+V1e per-stratum control (s_0 kept): T*_rest recycled -0.000232 (t -0.32), residual root -0.000574 (t -0.56); D* +0.000342 (SE 0.001219, t +0.28); Hotelling T2 0.39, p 0.823; E* +0.000368 (t +0.95) -> ok
+V2 rounds >= 60000, no NaN contrast, >= 90% of 144 images ok and >= 43 per shard {'a': 48, 'b': 48, 'c': 48}, both strata in every image (True), sum p and sum q within 1e-5, records = sampler calls, no record errors, handoff exact, no untestable V1e round with a_0 < 1 (0) -> ok
+V3 step compression 4.767 in [4.0, 5.3] -> ok
+V4 fix applied in every round to every residual column: columns redrawn 3373168, left (fewer than W-1 entries besides s_0) 72151; rounds where redrawn + left != max(0, L_t - acc_len - 1): 0; rounds with the fix off 0; next-root column redrawn 69851, left 1580 (left roots are V1e-untestable next round, covered by V2) -> ok
+
+P1 D: -0.002205 (SE 0.003408); 90% CI [-0.007847, +0.003436] inside +-0.0096 -> yes
+P2 E recycled: -0.000384 (SE 0.001141); 90% CI [-0.002273, +0.001505] inside +-0.0097 -> yes
+P2 E residual_root: -0.002131 (SE 0.001829); 90% CI [-0.005158, +0.000897] inside +-0.0393 -> yes
+     (G3 under the code: D -0.0192; E recycled -0.0193 and residual root -0.0785 at n = 144, dry run)
+report: D two-sided t test against 0: t -0.65, p 0.519
+report: T_rest, recycled: +0.002422 (SE 0.001759, t +1.38, 90% CI [-0.000490, +0.005335]); G4 - G3 (first 144 G3 images) +0.010796, z +4.36
+report: T_s0, recycled (not a null-zero stratum): -0.019556 (SE 0.004198, t -4.66)
+report: T_rest, residual_root: +0.004628 (SE 0.003002, t +1.54, 90% CI [-0.000343, +0.009598]); G4 - G3 (first 144 G3 images) -0.004881, z -1.26
+report: T_s0, residual_root (not a null-zero stratum): +0.026106 (SE 0.004022, t +6.49)
+report: E pooled: -0.001033 (SE 0.000993, t -1.04)
+report: 2-df Hotelling on the stratum means of T_rest: T2 4.08, p 0.136
+report: D, G4 (fix) minus G3 (code): +0.017012, z +4.10
+report: pooled T_rest: +0.003242 (SE 0.001607, t +2.02, p 0.0455)
+report: U = fixed sampler's committed first token vs target: +0.009669 (SE 0.003439, t +2.81, p 0.00562)
+report: S = code vs gated (defect 1, untouched by the fix; expected to replicate): +0.009024 (SE 0.000549, t +16.43, p 9.58e-35)
+report: T_s0 (sibling-0 part): -0.002596 (SE 0.003148, t -0.82, p 0.411)
+report: handoff ok 71287/71287; a_0 = 1 rounds 19560; duplicate-sibling rounds 0 (0 recycled)
+
+VERDICT: PASS (on G4's own trajectories, D and E in both strata are equivalent to 0 under the fix: the instrument's defect-2 signal goes away when the mechanism is fixed)

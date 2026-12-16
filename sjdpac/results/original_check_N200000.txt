@@ -1,0 +1,38 @@
+source sha256 aefde379e207fdfa89dcca96786ebc5ab24da214f1664ded1fb846f02d7b4441
+
+W=2 D=3 V=3 full-support  N=200000
+  target         ['0.3000', '0.3000', '0.4000']
+  authors' code  ['0.2530', '0.2989', '0.4481']  TV(code,target) = 0.0481  mean accepted len 2.115
+  z vs target    ['-45.84', '-1.09', '+43.90']
+  exact port     ['0.2520', '0.3000', '0.4480']  TV(port,target) = 6/125
+  gated port     ['0.3000', '0.3000', '0.4000']  TV(gated,target) = 0
+  z vs port      ['+1.06', '-1.09', '+0.09']
+
+W=3 D=3 V=4 full-support (repo default tree)  N=200000
+  target         ['0.1000', '0.2000', '0.3000', '0.4000']
+  authors' code  ['0.0643', '0.1286', '0.3529', '0.4542']  TV(code,target) = 0.1071  mean accepted len 1.615
+  z vs target    ['-53.18', '-79.87', '+51.60', '+49.51']
+
+W=3 D=3 V=3 (all tokens drafted; port predicts exact)  N=200000
+  target         ['0.3000', '0.3000', '0.4000']
+  authors' code  ['0.3005', '0.2988', '0.4008']  TV(code,target) = 0.0012  mean accepted len 2.439
+  z vs target    ['+0.44', '-1.20', '+0.70']
+  exact port     ['0.3000', '0.3000', '0.4000']  TV(port,target) = 0
+  gated port     ['0.3000', '0.3000', '0.4000']  TV(gated,target) = 0
+  z vs port      ['+0.44', '-1.20', '+0.70']
+
+control W=2 D=2 (one tree layer)  N=200000
+  target         ['0.3000', '0.3000', '0.4000']
+  authors' code  ['0.2992', '0.3010', '0.3998']  TV(code,target) = 0.0010  mean accepted len 1.467
+  z vs target    ['-0.78', '+0.97', '-0.17']
+  exact port     ['0.3000', '0.3000', '0.4000']  TV(port,target) = 0
+  gated port     ['0.3000', '0.3000', '0.4000']  TV(gated,target) = 0
+  z vs port      ['-0.78', '+0.97', '-0.17']
+
+control W=2 D=3, child target == child draft  N=200000
+  target         ['0.3000', '0.3000', '0.4000']
+  authors' code  ['0.3010', '0.3006', '0.3984']  TV(code,target) = 0.0016  mean accepted len 2.350
+  z vs target    ['+1.01', '+0.55', '-1.46']
+  exact port     ['0.3000', '0.3000', '0.4000']  TV(port,target) = 0
+  gated port     ['0.3000', '0.3000', '0.4000']  TV(gated,target) = 0
+  z vs port      ['+1.01', '+0.55', '-1.46']

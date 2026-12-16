@@ -1,0 +1,11 @@
+== arm serial: 8/8 images ok
+  PRIMARY: 8/8 serial images have an upper-range token at a content slot >= 16 after image start; per-image upper counts (>=16 / total): 2027/2032, 1954/1960, 2009/2014, 1935/1940, 2054/2060, 2041/2048, 2040/2048, 1825/1832
+  verdict PASS: the shipped Jacobi path's output law differs from the serial law; TV >= mean P_serial(event) >= 0.421697 (99.9% lower bound over the 8 inputs)
+  i   0 s    754 positions 4163 hi_tok 2032 (recorder n_hi 2032) sum m_hi 2018.0 D_hi +14.0 (report-only) mean k 1684
+  i   1 s    750 positions 4163 hi_tok 1960 (recorder n_hi 1960) sum m_hi 2030.7 D_hi -70.7 (report-only) mean k 1646
+  i   2 s    743 positions 4163 hi_tok 2014 (recorder n_hi 2014) sum m_hi 2023.2 D_hi -9.2 (report-only) mean k 1691
+  i   3 s    739 positions 4163 hi_tok 1940 (recorder n_hi 1940) sum m_hi 1910.9 D_hi +29.1 (report-only) mean k 1454
+  i   4 s    726 positions 4163 hi_tok 2060 (recorder n_hi 2060) sum m_hi 1982.5 D_hi +77.5 (report-only) mean k 1544
+  i   5 s    742 positions 4163 hi_tok 2048 (recorder n_hi 2048) sum m_hi 2053.9 D_hi -5.9 (report-only) mean k 1601
+  i   6 s    733 positions 4163 hi_tok 2048 (recorder n_hi 2048) sum m_hi 2001.5 D_hi +46.5 (report-only) mean k 1388
+  i   7 s    738 positions 4163 hi_tok 1832 (recorder n_hi 1832) sum m_hi 1867.2 D_hi -35.2 (report-only) mean k 1476

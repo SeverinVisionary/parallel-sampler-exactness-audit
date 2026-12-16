@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+exactness_audit/tier0/evidence_*
+sjdpac/upstream/
+*.part

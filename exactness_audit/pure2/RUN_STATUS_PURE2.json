@@ -1,0 +1,1 @@
+{"status": "DONE", "run": "PURE2 (PURE @2c6ae901 Jacobi path, defect-M fix only; exploratory demo, not preregistered)", "shards": {"m": "DONE"}, "done_utc": "2026-11-24T08:20Z", "results": "results/pure2_gpu_m.json", "note": "Not re-running. 2/2 images ok; upper-range content tokens 1970/4096 and 2024/4096 with the serial mask (shipped mask: 0). A100 ~12.6 min wall, ~1.4 CU."}
