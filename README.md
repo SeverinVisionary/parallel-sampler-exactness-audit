@@ -1,7 +1,7 @@
 # Exact in Proof, Not in Code: audit records and code
 
 Records and code behind the paper *Exact in Proof, Not in Code: Auditing Lossless Parallel Samplers for
-Autoregressive Image Generation* (Hanyu Yang, 2026). The paper's appendix points here for code locations,
+Autoregressive Image Generation* (Hanyu Yang, 2026). The paper points here for its proofs (`appendix/`), code locations,
 the Tier 0 toy designs and full results, the Tier 1 diagnostics, attempt histories and compute.
 
 ```bash
@@ -153,6 +153,13 @@ CU. Hours are session time, including setup, so they run about 10% above the wal
   assistance.
 - **Internal names.** Frozen code mentions the project's internal folder (`research/q38_deadline_admission/`) and
   label (Q38) in messages and docstrings. Three failed-launch logs had a local tool path replaced by `<local>`.
+
+## Proofs (`appendix/`)
+
+| File | Holds |
+|---|---|
+| `appendix/appendix.pdf` | Definitions 1-3, Lemma 4, Proposition 5, Remark 6 and Lemma 8 restated with the paper's numbers; their proofs; the PURE1 bound $0.001^{1/8} \ge 0.42169$; the Lumina-mGPT-2.0 top-$n\sigma$ note (RMS spread, support 558 to 590 under a +10 shift, checked on PyTorch 2.5.1) |
+| `appendix/appendix.tex`, `appendix/macros.tex` | LaTeX source; `tectonic -X compile appendix.tex` rebuilds the PDF |
 
 ## Not claimed
 

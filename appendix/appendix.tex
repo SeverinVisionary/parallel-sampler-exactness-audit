@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\input{macros.tex}
+\title{Exact in Proof, Not in Code: proofs and implementation notes}
+\author{Hanyu Yang}
+\date{2026}
+\begin{document}
+\maketitle
+Theorem numbers match the paper. Section~\ref{sec:stmts} repeats the definitions and statements; Section~\ref{app:proofs} gives the proofs.
+\section{Definitions and statements}\label{sec:stmts}
+\begin{definition}[Jacobi iteration and sampler state]\label{def:round}
+A Jacobi iteration starts from a sampler state $S$. The state holds the committed prefix $x$ of length $t$ and everything else the sampler carries, namely drafts, stored proposal distributions, and flags. The iteration's acceptance draws and resample draws are mutually independent across positions and independent of $S$. The iteration reads drafts $d_1, \dots, d_L$ with recorded proposal distributions $q_1, \dots, q_L$ and runs the model once. The pass returns logits $\ell_j$ at each position $j \in \{1, \dots, L\}$, and $\ell_j$ depends on $x$ and $d_{<j}$. The code forms a per-position target $\tilde{p}_j$ from $\ell_j$ and tests $d_j$ with acceptance probability $a_j = \min(1, \tilde{p}_j(d_j) / q_j(d_j))$. It draws from a resampling distribution $r_j$ on rejection. The committed tokens are $y_1, y_2, \dots$. The target distribution of standard decoding at prefix $x$ is $\pi(\cdot \mid x) = \mathrm{softmax}(\Phi(\ell(x)))$, where $\Phi$ is the serial logit-processor chain (temperature, top-$k$, CFG, and masking) applied to one row at its own prefix.
+\end{definition}
+\begin{definition}[Exactness]\label{def:exact}
+A parallel sampler is exact if the distribution of its committed token sequence equals the autoregressive sampling distribution induced by $\pi(\cdot \mid x)$ at every position.
+\end{definition}
+
+Four conditions govern an iteration. They apply at position~1, and at each later position $j$ given that positions $<j$ were accepted, so that $d_{<j} = y_{<j}$.
+\begin{definition}[Loop exactness conditions]\label{def:conditions}
+An iteration satisfies \Cond{1} to \Cond{4} if the following hold for every tested position $j$.
+\begin{enumerate}
+\item[\Cond{1}] \emph{Prefix-measurable target.} $\tilde{p}_j = \pi(\cdot \mid x, d_{<j})$. The per-position target depends only on the committed prefix and the accepted earlier drafts. It is independent of other positions' unaccepted drafts, logits, or sampler internals.
+\item[\Cond{2}] \emph{Residual of the processed target.} $r_j = \resid{\tilde{p}_j}{q_j} / Z_j$, where $Z_j = \sum_y \resid{\tilde{p}_j(y)}{q_j(y)}$. Any processor that runs after subtraction must leave this row unchanged, and no fallback to $\tilde{p}_j$ occurs while $Z_j > 0$.
+\item[\Cond{3}] \emph{Honest proposal.} The draft $d_1$ has distribution $q_1$ conditional on $S \setminus \{d_1\}$. Each later draft $d_j$ with $j > 1$ has distribution $q_j$ conditional on $S \setminus \{d_{\ge j}\}$ and on positions $<j$ being accepted, so earlier acceptances carry no extra information about $d_j$.
+\item[\Cond{4}] \emph{First-rejection selection.} The iteration commits the accepted prefix through the first rejected position and the resample at that position, or all $L$ drafts if none is rejected. Tree drafts can meet it through sibling-sequential verification (RSD Algorithm~6, Jeon et al.\ 2024), which excludes choosing among accepted branches by length.
+\end{enumerate}
+\end{definition}
+
+
+\begin{lemma}[Sufficiency]\label{thm:sufficiency}
+Suppose \Cond{1} to \Cond{4} hold at every iteration of a single-chain Jacobi loop. The committed tokens then satisfy $y_1 \sim \pi(\cdot \mid x)$ conditional on $S \setminus \{d_1\}$, and $y_j \sim \pi(\cdot \mid x, y_{<j})$ conditional on $S \setminus \{d_{\ge j}\}$ and on positions $<j$ being accepted. The sampler is exact by induction over iterations.
+\end{lemma}
+\Cond{3} and \Cond{2} give the standard speculative identity at each position,
+\[
+q(y)\min\!\Bigl(1, \frac{p(y)}{q(y)}\Bigr) + \Bigl(1 - \sum_{y'} \min(p(y'), q(y')) \Bigr)\frac{\resid{p(y)}{q(y)}}{Z} = p(y).
+\]
+\Cond{1} sets $p = \pi(\cdot \mid x, y_{<j})$ in this identity. \Cond{4} makes the first rejection the stopping time the identity assumes. Section~\ref{app:proofs} gives the induction. Tree drafts rest on enumeration. Our exact port of the gated sibling-sequential rule (RSD Algorithm~6, Jeon et al.\ 2024) is exact on every case we enumerated. A formal tree-selection proof is open.
+
+\begin{proposition}[Uniform necessity]\label{thm:uniform-necessity}
+\Cond{2} and \Cond{3} are necessary for exactness conditional on the sampler state, the conclusion of Lemma~\ref{thm:sufficiency}, over all target-proposal pairs $(p,q)$. The ratio acceptance test and the remaining conditions are held fixed, and the resampling distribution depends only on $(p,q)$. A violation of \Cond{1} defeats this guarantee whenever it changes the draft-averaged target for some model row.
+\end{proposition}
+The argument takes the conditions one at a time. \Cond{2} is forced on any pair with $\sum_y\min(p(y),q(y))<1$, where exactness determines a residual $r$ that depends only on $(p,q)$ uniquely as $r=\resid{p}{q}/Z$. \Cond{3} is forced by a wrong proposal $q'\neq q$. The committed mass at a token with $q'(y)<q(y)$ and $0<p(y)<q(y)$ is then $q'(y)p(y)/q(y)$, and equality with $p(y)$ for every target requires $q'=q$. \Cond{1} fails through a target $\tilde{p}_1(D)$ that depends on another position's random draft $D$. The committed distribution averaged over $D$ is $\mathbb{E}_D[\tilde{p}_1(D)]$, and uniform exactness fails when this expectation differs from $\pi$ on any model row, as in PURE `K' (Section~\ref{app:proofs}).
+
+\begin{remark}[Hidden-bit mixture]\label{rem:mixture}
+Pointwise necessity fails on a single model. Suppose a fair hidden bit $B \in \{0, 1\}$ stored inside $S$ forces the sampler to emit $B$ deterministically. Each output distribution conditional on $S$ places mass $1$ on a single token, yet the marginal output is uniform over $\{0, 1\}$. Thus, a state-conditional contrast on a real model detects a violated condition, and an output-distribution bound requires a separate marginal output event.
+\end{remark}
+
+
+\setcounter{theorem}{7}
+\begin{lemma}[Output-event lower bound]\label{thm:event-bound}
+The bound $\TV(P_{\mathrm{serial}}, P_{\mathrm{code}}) \ge |P_{\mathrm{serial}}(E) - P_{\mathrm{code}}(E)|$ holds for any measurable output event $E$. Suppose $P_{\mathrm{code},i}(E) = 0$ by construction on every input $i$, and run $n$ fixed inputs independently on the serial path, where input $i$ has event probability $P_{\mathrm{serial},i}(E)$. The bound is $0$ unless $E$ occurs on all $n$ inputs. If it does, then $\alpha^{1/n}$ is a one-sided $(1 - \alpha)$ lower confidence bound on the mean $\bar{P}_{\mathrm{serial}}(E) = \frac{1}{n}\sum_i P_{\mathrm{serial},i}(E)$. The same number bounds from below the total variation averaged over the $n$ inputs.
+\end{lemma}
+Section~\ref{app:proofs} has the proof and the $8/8$ computation used in Section~5 of the paper.
+
+\section{Proofs and Clopper--Pearson bound}\label{app:proofs}
+
+\begin{proof}[Proof of Lemma~\ref{thm:sufficiency}]
+Fix an iteration starting from sampler state $S$ with committed prefix $x$. \Cond{1} sets $\tilde{p}_1 = \pi(\cdot \mid x) =: p$ at position~1, and \Cond{3} ensures $d_1 \sim q_1 =: q$ conditional on $S \setminus \{d_1\}$. Position~1 under \Cond{4} either accepts $d_1$ with probability $\min(1, p(d_1)/q(d_1))$ or rejects and draws $y_1 \sim r_1$. The rejection probability is $Z = 1 - \sum_{y'} q(y')\min(1, p(y')/q(y')) = 1 - \sum_{y'} \min(p(y'), q(y')) = \sum_{y'} \resid{p(y')}{q(y')}$. The case $Z = 0$ gives $p = q$ and $y_1 = d_1 \sim p$. The case $Z > 0$ has $r_1(y) = \resid{p(y)}{q(y)} / Z$ by \Cond{2}, so every token $y$ satisfies
+\[
+\mathbb{P}(y_1 = y \mid S \setminus \{d_1\})
+= q(y)\min\!\Bigl(1, \frac{p(y)}{q(y)}\Bigr) + Z \cdot \frac{\resid{p(y)}{q(y)}}{Z}
+= \min(p(y), q(y)) + \resid{p(y)}{q(y)} = p(y).
+\]
+Position $j > 1$ is treated conditional on $S \setminus \{d_{\ge j}\}$ and on positions $<j$ being accepted, so that $y_{<j} = d_{<j}$. \Cond{1} gives $\tilde{p}_j = \pi(\cdot \mid x, y_{<j})$, and \Cond{3} gives $d_j \sim q_j$ under this conditioning. \Cond{2} and \Cond{4} then make the same identity yield $y_j \sim \pi(\cdot \mid x, y_{<j})$ at the first rejection or on acceptance. The row $\pi(\cdot \mid x, y_{<j})$ depends only on the committed prefix and never on other components of $S$, so marginalizing over those components preserves the exact conditional autoregressive sampling distribution. Induction over iterations, split by the position that commits each position, yields exactness of the committed sequence.
+\end{proof}
+
+
+\begin{proof}[Proof of Proposition~\ref{thm:uniform-necessity}]
+Take \Cond{2} first and fix $(p, q)$ with $\sum_{y'} \min(p(y'), q(y')) < 1$, so $Z > 0$. The committed mass at $y$ with \Cond{1}, \Cond{3}, and \Cond{4} held fixed is $\min(p(y), q(y)) + Z\,r(y)$, and for a resampling distribution $r$ that depends only on $(p, q)$ it equals $p(y)$ for all $y$ if and only if $r(y) = \resid{p(y)}{q(y)} / Z$. Take \Cond{3} next and suppose $d \sim q' \neq q$, so $q'(y_0) < q(y_0)$ for some token $y_0$ because both rows sum to one. Choose a target $p$ with $0 < p(y_0) < q(y_0)$. This choice gives $\resid{p(y_0)}{q(y_0)} = 0$, so the committed mass at $y_0$ under \Cond{2} and \Cond{4} is $q'(y_0) p(y_0) / q(y_0) \neq p(y_0)$. Take \Cond{1} last and suppose $\tilde{p}_1 = \tilde{p}_1(D)$ depends on another position's random draft $D$. The committed distribution at position~1 with \Cond{2} to \Cond{4} held fixed at $\tilde{p}_1(D)$, averaged over $D$, is $\mathbb{E}_D[\tilde{p}_1(D)]$. This distribution differs from $\pi$ on any model row where $\tilde{p}_1(D)$ varies with $D$ so that its expectation shifts away from $\pi$ (as in PURE `K').
+\end{proof}
+
+
+\begin{proof}[Construction for Remark~\ref{rem:mixture}]
+Let the vocabulary be $\{0, 1\}$ with standard-decoding target $\pi = (1/2, 1/2)$. Store an independent fair bit $B \sim \mathrm{Bernoulli}(1/2)$ inside $S$, and let the sampler emit $y = B$ deterministically. The committed distribution conditional on $S$ is $\delta_B$, with $\TV(\delta_B, \pi) = 1/2$. The marginal distribution has $\mathbb{P}(y = 0) = \mathbb{P}(y = 1) = 1/2$, so $\TV(P, \pi) = 0$.
+\end{proof}
+
+
+\begin{proof}[Proof of Lemma~\ref{thm:event-bound} and PURE1 bound]
+The definition of total variation gives $\TV(P_{\mathrm{serial}}, P_{\mathrm{code}}) = \sup_A |P_{\mathrm{serial}}(A) - P_{\mathrm{code}}(A)| \ge |P_{\mathrm{serial}}(E) - P_{\mathrm{code}}(E)|$. This reduces to $\TV \ge P_{\mathrm{serial}}(E)$ when $P_{\mathrm{code}}(E) = 0$. The inputs are fixed and may differ, so the bound concerns the mean $\bar{P} = \frac{1}{n}\sum_i P_{\mathrm{serial},i}(E)$. Independence and the inequality of arithmetic and geometric means give $\mathbb{P}(E \text{ on all } n \text{ inputs}) = \prod_i P_{\mathrm{serial},i}(E) \le \bar{P}^{\,n}$. Every configuration with $\bar{P} < \alpha^{1/n}$ therefore produces $n$ out of $n$ occurrences with probability below $\alpha$, and $\alpha^{1/n}$ is a valid one-sided lower bound on $\bar{P}$. It coincides with the Clopper-Pearson bound for $k = n$. The average over inputs of $\TV_i \ge P_{\mathrm{serial},i}(E)$ then bounds the total variation averaged over the test images. PURE1 has $n = 8$ and $\alpha = 0.001$, which gives $0.001^{1/8} \ge 0.42169$ (reported as $0.42$).
+\end{proof}
+
+\section{Top-\texorpdfstring{$n\sigma$}{n-sigma} implementation detail in Lumina-mGPT-2.0}\label{app:topnsigma}
+
+The function \texttt{get\_statistics\_with\_invalid\_values} in \texttt{logit\_processor\_3dim\_static.py} writes in place into a tensor view created by \texttt{expand\_as}. PyTorch warns about this aliasing write, and the write zeroes the computed mean of the valid logits. The estimated spread $\sigma$ is then the RMS of the valid logits in place of their standard deviation.
+
+
+The RMS substitution breaks shift invariance of the top-$n\sigma$ cutoff. Adding $+10$ to every logit on the toy broad row changes the retained support from $558$ to $590$ tokens. The RMS is large on log-probabilities, so re-running top-$n\sigma$ on the post-rejection redraw row truncates nothing in the toy. Our check ran under PyTorch~2.5.1, and the repository pins PyTorch~2.3.1. The \texttt{expand\_as} behavior under 2.3.1 is unverified.
+\end{document}
